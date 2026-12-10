@@ -1,0 +1,10 @@
+{
+  "name": "mike.ai — AI Affiliate Studio",
+  "short_name": "mike.ai",
+  "description": "Mobile-friendly creator tools for TikTok affiliate content.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#09090d",
+  "theme_color": "#09090d",
+  "icons": [{"src":"favicon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}
