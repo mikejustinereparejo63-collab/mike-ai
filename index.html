@@ -105,4 +105,77 @@ $('makeVideo').addEventListener('click',()=>runMedia('video'));
 $('makeAudio').addEventListener('click',()=>runMedia('voice-over'));
 $('generate').addEventListener('click',generate);$('copy').addEventListener('click',async()=>{if(!last){alert('Generate content first.');return}try{await navigator.clipboard.writeText(last);$('copy').textContent='Copied ✓';setTimeout(()=>$('copy').textContent='Copy text',1500)}catch(e){alert('Copy is unavailable in this browser. Select the text and copy it manually.')}});$('download').addEventListener('click',()=>{if(!last){alert('Generate content first.');return}const blob=new Blob([last],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='mike-ai-content.txt';a.click();URL.revokeObjectURL(url)});renderHistory();
 })();
-</script></body></html>
+</script>
+<!-- MIKE.AI ADD MEDIA FOR REFERENCE -->
+<style>
+#referenceMedia {
+  background:#171717;
+  color:white;
+  border:1px solid #333;
+  border-radius:16px;
+  padding:18px;
+  margin:20px 0;
+  font-family:Arial,sans-serif;
+}
+#referenceMedia h2 {color:#ff2d91}
+#referenceMedia button {
+  background:#ff2d91;color:white;border:0;
+  border-radius:10px;padding:12px 18px;
+  font-weight:bold;margin:5px 0;
+}
+#referencePreview {
+  display:flex;flex-wrap:wrap;gap:10px;margin-top:15px
+}
+#referencePreview img,#referencePreview video {
+  width:100%;max-width:180px;border-radius:10px
+}
+</style>
+
+<section id="referenceMedia">
+  <h2>📎 Add Media for Reference</h2>
+  <p>Upload a photo or video to use as your creative reference.</p>
+  <input id="referenceInput" type="file"
+    accept="image/*,video/*" multiple>
+  <div id="referencePreview"></div>
+  <button type="button" id="clearReference">Remove Media</button>
+  <p id="referenceStatus">No reference media selected.</p>
+</section>
+
+<script>
+(function(){
+  const input=document.getElementById('referenceInput');
+  const preview=document.getElementById('referencePreview');
+  const status=document.getElementById('referenceStatus');
+  const clear=document.getElementById('clearReference');
+  let urls=[];
+
+  input.addEventListener('change',function(){
+    urls.forEach(URL.revokeObjectURL);
+    urls=[];
+    preview.innerHTML='';
+    const files=Array.from(input.files || []);
+    files.forEach(file=>{
+      const url=URL.createObjectURL(file);
+      urls.push(url);
+      const el=document.createElement(
+        file.type.startsWith('video/')?'video':'img'
+      );
+      el.src=url;
+      if(el.tagName==='VIDEO') el.controls=true;
+      preview.appendChild(el);
+    });
+    status.textContent=files.length
+      ? files.length+' reference file(s) selected.'
+      : 'No reference media selected.';
+  });
+
+  clear.addEventListener('click',function(){
+    urls.forEach(URL.revokeObjectURL);
+    urls=[];
+    input.value='';
+    preview.innerHTML='';
+    status.textContent='No reference media selected.';
+  });
+})();
+</script>
+</body></html>
